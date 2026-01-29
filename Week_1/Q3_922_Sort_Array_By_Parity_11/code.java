@@ -1,0 +1,23 @@
+package Q3_922_Sort_Array_By_Parity_11;
+
+public class code {
+    public int[] sortArrayByParityII(int[] nums) {
+        int i=0,j=1;
+        int n = nums.length;
+        while(i<n && j<n){
+            while(i<n && nums[i]%2==0){
+                i+=2;
+            }
+            while(j<n && nums[j]%2!=0){
+                j+=2;
+            }
+            if(i>=n || j>=n){
+                return nums;
+            }
+            int t = nums[i];
+            nums[i] = nums[j];
+            nums[j] = t;
+        }
+        return nums;
+    }
+}
